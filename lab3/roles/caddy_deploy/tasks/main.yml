@@ -1,0 +1,46 @@
+# tasks file for caddy_deploy
+
+- name: Check if Caddy is already installed
+  command: "{{ brew_prefix }}/bin/brew list --versions caddy"
+  register: caddy_installed
+  changed_when: false
+  failed_when: false
+
+- name: Install Caddy using Homebrew
+  command: "{{ brew_prefix }}/bin/brew install caddy"
+  when: caddy_installed.rc != 0
+
+- name: Create website directory
+  file:
+    path: "{{ site_root }}"
+    state: directory
+    mode: '0755'
+
+- name: Create logs directory
+  file:
+    path: "{{ playbook_dir }}/logs"
+    state: directory
+    mode: '0755'
+
+- name: Deploy custom HTML page
+  copy:
+    src: index.html
+    dest: "{{ site_root }}/index.html"
+    mode: '0644'
+
+- name: Create Caddy configuration
+  template:
+    src: Caddyfile.j2
+    dest: "{{ playbook_dir }}/Caddyfile"
+    mode: '0644'
+
+- name: Create Caddy log file
+  file:
+    path: "{{ log.file }}"
+    state: touch
+    mode: '0644'
+
+- name: Validate Caddy configuration
+  command: "{{ brew_prefix }}/bin/caddy validate --config {{ playbook_dir }}/Caddyfile --adapter caddyfile"
+  changed_when: false
+
