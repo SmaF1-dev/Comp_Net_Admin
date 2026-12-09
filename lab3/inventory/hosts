@@ -1,0 +1,3 @@
+[my_servers]
+local_server ansible_host=localhost ansible_connection=local
+

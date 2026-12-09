@@ -1,0 +1,11 @@
+{{ domain_name }} {
+    root * {{ site_root }}
+    file_server
+
+    log {
+        output file {{ log.file }}
+        format json
+        level {{ log.level }}
+    }
+}
+

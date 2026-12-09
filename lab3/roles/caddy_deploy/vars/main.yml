@@ -1,0 +1,10 @@
+brew_prefix: "/opt/homebrew"
+
+site_root: "{{ playbook_dir }}/site"
+
+domain_name: "http://localhost:8080"
+
+log:
+  file: "{{ playbook_dir }}/logs/access.log"
+  level: "INFO"
+

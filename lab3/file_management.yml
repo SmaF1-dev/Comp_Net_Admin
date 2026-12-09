@@ -1,0 +1,41 @@
+---
+- name: File management using Ansible Playbook
+  hosts: my_servers
+  connection: local
+
+  tasks:
+    - name: Create a text file
+      copy:
+        content: "This is the original file content."
+        dest: "{{ ansible_env.HOME }}/ansible_test.txt"
+        mode: '0644'
+
+    - name: Read original file content
+      command: cat {{ ansible_env.HOME }}/ansible_test.txt
+      register: original_content
+      changed_when: false
+
+    - name: Display original content
+      debug:
+        msg: "{{ original_content.stdout }}"
+
+    - name: Modify file content
+      copy:
+        content: "This is the modified file content."
+        dest: "{{ ansible_env.HOME }}/ansible_test.txt"
+        mode: '0644'
+
+    - name: Read modified file content
+      command: cat {{ ansible_env.HOME }}/ansible_test.txt
+      register: modified_content
+      changed_when: false
+
+    - name: Display modified content
+      debug:
+        msg: "{{ modified_content.stdout }}"
+
+    - name: Remove the text file
+      file:
+        path: "{{ ansible_env.HOME }}/ansible_test.txt"
+        state: absent
+

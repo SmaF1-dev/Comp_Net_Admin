@@ -1,0 +1,11 @@
+http://localhost:8080 {
+    root * /Users/polinamitrofanova/Desktop/Comp_Net_Admin/lab3/site
+    file_server
+
+    log {
+        output file /Users/polinamitrofanova/Desktop/Comp_Net_Admin/lab3/logs/access.log
+        format json
+        level INFO
+    }
+}
+
